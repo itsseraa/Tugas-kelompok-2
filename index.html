@@ -48,7 +48,67 @@
   .note{background:var(--g-50);border-left:4px solid var(--g-400);border-radius:8px;padding:10px 14px;font-size:9pt;color:var(--g-700);margin-top:12px;}
   .flash{display:none;background:var(--g-100);border-left:4px solid var(--g-500);border-radius:9px;padding:14px 18px;margin-bottom:14px;color:var(--g-700);font-size:10pt;font-weight:600;}
   .err{display:none;background:#fdf3f3;border-left:4px solid #d97c7c;border-radius:9px;padding:14px 18px;margin-bottom:14px;color:#8a2f2f;font-size:9.5pt;}
-  @media print{.actions,.badge{display:none;}body{background:#fff;padding:0;}}
+
+  /* ==========================================
+     TRIK AGAR ISI FORM TERCETAK DI PDF
+     ========================================== */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions, .badge, .flash, .err { display: none !important; }
+    
+    /* Hilangkan kotak input, ubah jadi teks biasa */
+    .field input, .field textarea, .field select {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      resize: none !important;
+      color: #000 !important;
+      font-weight: 600;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    
+    /* Garis bawah tipis untuk tempat isian */
+    .field input, .field textarea { 
+      border-bottom: 1px dashed #ccc !important; 
+      border-radius: 0;
+    }
+
+    /* Sembunyikan kotak checkbox asli */
+    .check input { 
+      appearance: none; 
+      -webkit-appearance: none;
+      width: 12px; height: 12px; 
+      border: 1px solid #666; 
+      background: #fff !important;
+      display: inline-block;
+      position: relative;
+    }
+    
+    /* Tampilkan centang jika dicentang */
+    .check input:checked::after {
+      content: '✔';
+      position: absolute;
+      top: -4px; left: 1px;
+      font-size: 12px; color: #000; font-weight: bold;
+    }
+
+    /* Tampilkan pilihan radio yang aktif */
+    .pill input:checked + span {
+      background: #e6f4ea !important;
+      color: #000 !important;
+      border: 1px solid #000 !important;
+      font-weight: bold;
+    }
+    
+    /* Warnai checkbox yang dicentang */
+    .check:has(input:checked) {
+      background: #f0f0f0 !important;
+      border-color: #999 !important;
+      font-weight: bold;
+    }
+  }
 </style>
 </head>
 <body>
@@ -74,17 +134,22 @@
         <div class="field"><label>Tanggal Pengajuan *</label><input type="date" name="tanggal" required></div>
         <div class="field full"><label>Nama Pemohon *</label><input type="text" name="pemohon" required></div>
         <div class="field full"><label>Email Pemohon</label><input type="email" name="email_pemohon" placeholder="opsional, untuk balasan"></div>
-        <div class="field full"><label>Judul Perubahan *</label><input type="text" name="judul" required></div>
+        
+        <!-- Field Judul Perubahan (Otomatis) -->
+        <div class="field full">
+          <label>Judul Perubahan (Otomatis) *</label>
+          <input type="text" name="judul" id="judul_otomatis" placeholder="Akan terisi otomatis saat Anda memilih Jenis Perubahan di bawah" readonly required style="background:#eef6f0; cursor:not-allowed;">
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title"><span class="dot"></span>Jenis Perubahan</div>
       <div class="checks">
-        <label class="check"><input type="checkbox" name="jenis_laporan" value="Ya">1. Fitur Laporan Inventory</label>
-        <label class="check"><input type="checkbox" name="jenis_peminjam" value="Ya">2. Fitur Pengelolaan Data Peminjam</label>
-        <label class="check"><input type="checkbox" name="jenis_stok_menipis" value="Ya">3. Notifikasi Stok Barang Menipis</label>
-        <label class="check"><input type="checkbox" name="jenis_barang_habis" value="Ya">4. Notifikasi Barang Habis</label>
+        <label class="check"><input type="checkbox" name="jenis_laporan" value="1. Fitur Laporan Inventory" class="pemicu-judul">1. Fitur Laporan Inventory</label>
+        <label class="check"><input type="checkbox" name="jenis_peminjam" value="2. Fitur Pengelolaan Data Peminjam" class="pemicu-judul">2. Fitur Pengelolaan Data Peminjam</label>
+        <label class="check"><input type="checkbox" name="jenis_stok_menipis" value="3. Notifikasi Stok Barang Menipis" class="pemicu-judul">3. Notifikasi Stok Barang Menipis</label>
+        <label class="check"><input type="checkbox" name="jenis_barang_habis" value="4. Notifikasi Barang Habis" class="pemicu-judul">4. Notifikasi Barang Habis</label>
       </div>
     </div>
 
@@ -138,9 +203,24 @@
 </div>
 
 <script>
-  // Set tanggal hari ini
+  // 1. Set tanggal hari ini
   document.querySelector('input[name="tanggal"]').valueAsDate = new Date();
 
+  // 2. Fitur Judul Otomatis
+  const checkboxes = document.querySelectorAll('.pemicu-judul');
+  const inputJudul = document.getElementById('judul_otomatis');
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', function() {
+      const selected = Array.from(checkboxes)
+        .filter(i => i.checked)
+        .map(i => i.value); 
+      
+      inputJudul.value = selected.join(', ');
+    });
+  });
+
+  // 3. Proses Kirim EmailJS
   const form = document.getElementById('crf');
   const btn = document.getElementById('btnSubmit');
   const flash = document.getElementById('flash');
@@ -159,13 +239,13 @@
     btn.disabled = true;
     btn.textContent = 'Mengirim...';
 
-    // Kirim via EmailJS
     emailjs.sendForm('service_ev53j8s', 'template_775zmxv', form)
       .then(function() {
         flash.style.display = 'block';
         flash.textContent = '✅ Permintaan perubahan berhasil dikirim! Silakan cek email Anda untuk konfirmasi.';
         form.reset();
         document.querySelector('input[name="tanggal"]').valueAsDate = new Date();
+        inputJudul.value = ''; 
         window.scrollTo({ top: 0, behavior: 'smooth' });
         btn.disabled = false;
         btn.textContent = 'Kirim Permintaan';
