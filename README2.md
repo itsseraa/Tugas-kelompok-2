@@ -23,6 +23,8 @@ SIFIN digunakan untuk mengelola data barang, kategori, supplier, lokasi, penggun
   * Laporan barang keluar
   * Laporan peminjaman
   * Ekspor laporan dalam format **PDF** untuk memudahkan penyimpanan dan pencetakan.
+**LINK LAPORAN :** https://itsseraa.github.io/Tugas-kelompok-2/Laporan_RPL_Kelompok2_CRF.pdf
+
 * **Fitur Pengelolaan Data Peminjam:** Mencatat, menambahkan, mengubah, dan mengelola informasi peminjam barang yang terhubung dengan proses transaksi peminjaman.
 * **Rencana Fitur Notifikasi (Dashboard):** Direncanakan melalui ikon lonceng (*bell notification*) pada dashboard untuk menampilkan pemberitahuan stok barang menipis (di bawah batas minimum), stok barang habis (bernilai nol), serta informasi transaksi barang masuk, barang keluar, peminjaman, dan pengembalian.
 
