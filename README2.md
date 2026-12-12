@@ -101,6 +101,8 @@ Pengembangan dan pemeliharaan SIFIN mengacu pada jenis pemeliharaan perangkat lu
 
 > **Catatan Arsip:** `CR-01` dan `CR-02` (laporan inventori & pengelolaan peminjam) sudah dilakukan pada `v1.1.0` dan `v1.2.0`; CRF-nya dapat dilampirkan sebagai arsip dengan status **"Diterima — Selesai"**.
 
+**LINK CRF :** https://itsseraa.github.io/Tugas-kelompok-2/
+
 ## Alur Pengelolaan Change Request pada SIFIN (6 Tahap)
 
 > **Catatan:** Bagian ini merupakan tambahan baru yang belum ada di dokumen SIFIN sebelumnya.
