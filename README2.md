@@ -67,7 +67,7 @@ Pengembangan dan pemeliharaan SIFIN mengacu pada jenis pemeliharaan perangkat lu
 | **CR-04** | Penambahan notifikasi barang habis | Perfective | Direncanakan |
 
 ---
-## 1. Change Request Form (CRF) — Formulir Resmi
+## Change Request Form (CRF) — Formulir Resmi
 
 ### Contoh CRF Terisi — CR-03 (Notifikasi Stok Menipis)
 
@@ -100,6 +100,99 @@ Pengembangan dan pemeliharaan SIFIN mengacu pada jenis pemeliharaan perangkat lu
 | **Catatan CAB** | Digabung dalam rilis `v1.3.0` bersama `CR-03`. |
 
 > **Catatan Arsip:** `CR-01` dan `CR-02` (laporan inventori & pengelolaan peminjam) sudah dilakukan pada `v1.1.0` dan `v1.2.0`; CRF-nya dapat dilampirkan sebagai arsip dengan status **"Diterima — Selesai"**.
+
+## Alur Pengelolaan Change Request pada SIFIN (6 Tahap)
+
+> **Catatan:** Bagian ini merupakan tambahan baru yang belum ada di dokumen SIFIN sebelumnya.
+
+| Tahap | Aktivitas pada SIFIN | Pelaku |
+| :--- | :--- | :--- |
+| **1. Pengajuan** | Pengguna/unit gudang mengisi CRF (apa, mengapa, dampak) — contoh: `CR-03` & `CR-04` notifikasi stok. | Pemohon (Irawati) |
+| **2. Analisis Dampak** | Tim menilai dampak teknis (*query*, UI AdminLTE), biaya (nihil), waktu (5+2 hari), risiko (rendah). Hasil dicatat di *Impact Analysis Document*. | Tim Pengembang |
+| **3. Persetujuan** | CAB (dosen pembimbing + ketua tim) memutuskan diterima/ditolak/ditunda. `CR-03` & `CR-04` diterima untuk `v1.3.0`. | CAB |
+| **4. Implementasi** | Perubahan dikerjakan di *branch* terpisah (`feature/notifikasi`), diuji fungsional (notifikasi muncul saat stok < minimum dan = 0). | Anggota tim (Auly, Zaskya) |
+| **5. Pelepasan** | Fitur dirilis sebagai `v1.3.0` (MINOR — fitur baru, kompatibel) dengan *Release Notes* & `CHANGELOG`. | Tim QA |
+| **6. Penutupan** | `CR-03` & `CR-04` ditutup, dicatat di *Maintenance Log* dan `CHANGELOG`. | Tim |
+
+## Peran CAB (*Change Advisory Board*) pada SIFIN
+
+> **Catatan:** Bagian ini merupakan tambahan baru; dokumen PDF menekankan CAB, sedangkan SIFIN belum menyebutnya.
+
+### Struktur CAB SIFIN (Kelompok 2)
+
+| Peran | Anggota | Tugas |
+| :--- | :--- | :--- |
+| **Ketua CAB** | Fajar Sidqi S.Kom., M.Kom (Dosen Pembimbing) | Menyetujui/menolak/menunda CR, menilai kelayakan akademik & teknis |
+| **Anggota** | M. Farma Chaniago (Ketua Tim) | Menilai dampak teknis & jadwal |
+| **Anggota** | Auly Bunga Fitrah | Menilai dampak UI/UX & pengujian |
+| **Anggota** | Irawati | Menyusun CRF & analisis dampak |
+| **Anggota** | Zaskya Raika Rahma | Verifikasi implementasi & dokumentasi |
+
+**Keputusan CAB untuk siklus `v1.3.0`:**
+* `CR-03` (notifikasi stok menipis) → **Diterima**
+* `CR-04` (notifikasi barang habis) → **Diterima**
+* Keduanya digabung dalam satu rilis `v1.3.0`.
+
+## *Impact Analysis Document* — Ringkasan
+
+> **Catatan:** Bagian ini merupakan tambahan baru; dokumen PDF menyebut dokumen ini, sedangkan SIFIN belum memilikinya.
+
+### Impact Analysis — CR-03 & CR-04 (Rilis `v1.3.0`)
+
+| Aspek | Dampak |
+| :--- | :--- |
+| **Teknis** | Penambahan *query* `SELECT ... WHERE stok < minimum` dan `WHERE stok = 0`; komponen notifikasi pada *dashboard* AdminLTE; tidak mengubah skema tabel transaksi. |
+| **Biaya** | Nihil (seluruh teknologi *open source*: PHP, MySQL, AdminLTE). |
+| **Waktu** | 7 hari kerja total (5 hari `CR-03` + 2 hari `CR-04`). |
+| **Risiko** | Rendah — fitur aditif, tidak *breaking change*; perlu uji regresi *dashboard* & *login*. |
+| **Kompatibilitas** | Tidak ada perubahan yang merusak; pengguna tidak perlu mengubah data. Versi naik MINOR: `v1.2.0` → `v1.3.0`. |
+
+## *Maintenance Log* SIFIN
+
+> **Catatan:** Bagian ini merupakan tambahan baru; dokumen PDF mencontohkan *Maintenance Log*, sedangkan SIFIN belum memilikinya.
+
+### Maintenance Log — SIFIN (Kelompok 2)
+
+| Tanggal | Jenis | Deskripsi | Pelaku | Versi |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-11-xx` | Perfective | Rilis awal: *login*, *dashboard*, data barang, kategori, supplier, lokasi, pengguna, transaksi masuk/keluar, peminjaman, pengembalian | Tim | `v1.0.0` |
+| `2026-11-xx` | Perfective | Penambahan menu laporan inventori (barang, kategori, supplier, lokasi, pengguna, peminjam, barang masuk/keluar, peminjaman) | Tim | `v1.1.0` |
+| `2026-12-09` | Perfective | Penambahan fitur pengelolaan data peminjam + ekspor laporan PDF | Tim | `v1.2.0` |
+| `2026-12-10` | Perfective | Pengajuan `CR-03` & `CR-04` (notifikasi stok menipis & habis) — disetujui CAB | Irawati | — |
+| `2026-12-xx` *(rencana)* | Perfective | Implementasi notifikasi lonceng *dashboard* | Tim | `v1.3.0` |
+| `2026-xx-xx` *(rencana)* | Corrective | Perbaikan *bug* pasca-fitur notifikasi | Tim | `v1.3.1` |
+
+> **Manfaat:** Menjadi dasar analisis tren (mayoritas pemeliharaan SIFIN bersifat *perfective*), bahan evaluasi, dan bukti audit perubahan sistem.
+
+## *Deployment Checklist* — Rilis `v1.2.0` (Yang Sudah Dilakukan)
+
+> **Catatan:** Bagian ini merupakan tambahan baru; dokumen PDF mencontohkan *checklist*, sedangkan SIFIN hanya punya narasi *"Rencana Pelepasan"*.
+
+### Deployment Checklist — SIFIN `v1.2.0`
+
+| No | Langkah | PIC | Status |
+| :---: | :--- | :--- | :---: |
+| 1 | *Backup* database & kode produksi | M. Farma Chaniago | `[x]` |
+| 2 | *Freeze* kode di *branch* `main` | M. Farma Chaniago | `[x]` |
+| 3 | Jalankan migrasi database (jika ada) | M. Farma Chaniago | `[x]` |
+| 4 | *Deploy* kode ke server (Laragon lokal) | Auly Bunga Fitrah | `[x]` |
+| 5 | Verifikasi halaman utama & *login* | Zaskya Raika Rahma | `[x]` |
+| 6 | Uji alur peminjaman, data peminjam & laporan PDF | Zaskya Raika Rahma | `[x]` |
+| 7 | Pantau *log error* 24 jam | Auly Bunga Fitrah | `[x]` |
+
+## *Rollback Plan* — Rilis `v1.2.0`
+
+> **Catatan:** Bagian ini merupakan tambahan baru; dokumen PDF menekankan *rollback plan*, sedangkan SIFIN belum memilikinya.
+
+### Rollback Plan — SIFIN `v1.2.0`
+
+| Aspek | Ketentuan |
+| :--- | :--- |
+| **Pemicu *Rollback*** | *Error* kritis > 5% pengguna, data korup, atau kegagalan verifikasi *login*/laporan. |
+| **Langkah** | (1) Hentikan layanan; (2) Pulihkan *backup* database; (3) *Deploy* ulang kode `v1.1.0`; (4) Verifikasi *login* & laporan; (5) Umumkan ke pengguna. |
+| **Batas Waktu** | Maksimal 30 menit sejak pemicu terdeteksi. |
+| **Catatan Teknis** | Karena SIFIN berjalan di Laragon lokal, *rollback* dilakukan dengan *restore* folder proyek + *import backup* `.sql`. |
+
 ## Rencana Pelepasan & Pengujian (Release v1.2.0)
 
 Tahapan pelepasan aplikasi mencakup:
