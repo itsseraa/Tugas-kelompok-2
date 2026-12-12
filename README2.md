@@ -67,7 +67,34 @@ Pengembangan dan pemeliharaan SIFIN mengacu pada jenis pemeliharaan perangkat lu
 | **CR-04** | Penambahan notifikasi barang habis | Perfective | Direncanakan |
 
 ---
+1. Change Request Form (CRF) — Formulir Resmi
+Tambahan baru: Ganti/sempurnakan tabel ringkasan CR dengan formulir CRF yang mengikuti format PDF.
 
+Contoh CRF Terisi — CR-03 (Notifikasi Stok Menipis)
+Field	Isi
+Nomor CR	CR-2026-003
+Tanggal Pengajuan	10/12/2026
+Nama Pemohon	Irawati (Unit Gudang / Tim Pengembang)
+Judul Perubahan	Penambahan fitur notifikasi stok barang menipis pada dashboard
+Jenis Perubahan	☑ Perfective ☐ Corrective ☐ Adaptive ☐ Preventive
+Deskripsi Perubahan	Menambahkan ikon lonceng (bell notification) pada dashboard yang menampilkan pemberitahuan otomatis ketika stok barang berada di bawah batas minimum yang ditentukan. Tujuan: pengelola gudang dapat segera melakukan pengadaan sebelum stok habis.
+Analisis Dampak	Teknis: penambahan query pengecekan stok minimum, modul notifikasi, dan komponen UI pada dashboard (AdminLTE). Biaya: tidak ada biaya lisensi tambahan (open source). Waktu: estimasi 5 hari kerja. Risiko: rendah — tidak mengubah modul transaksi yang sudah berjalan; perlu uji regresi pada dashboard.
+Prioritas	☑ Tinggi ☐ Sedang ☐ Rendah
+Keputusan CAB	☑ Diterima ☐ Ditolak ☐ Ditunda
+Catatan CAB	Disetujui untuk dirilis pada v1.3.0. Fitur notifikasi barang habis (CR-04) digabung dalam satu rilis agar efisien.
+Contoh CRF Terisi — CR-04 (Notifikasi Barang Habis)
+Field	Isi
+Nomor CR	CR-2026-004
+Tanggal Pengajuan	10/12/2026
+Nama Pemohon	Irawati (Unit Gudang / Tim Pengembang)
+Judul Perubahan	Penambahan notifikasi stok barang habis (nilai nol)
+Jenis Perubahan	☑ Perfective ☐ Corrective ☐ Adaptive ☐ Preventive
+Deskripsi Perubahan	Menampilkan pemberitahuan pada ikon lonceng ketika stok barang bernilai nol, sehingga pengelola dapat menandai barang yang perlu segera dipesan ulang.
+Analisis Dampak	Teknis: query kondisi stok = 0, integrasi dengan komponen notifikasi CR-03. Biaya: nihil. Waktu: 2 hari kerja (setelah CR-03). Risiko: rendah — bergantung pada CR-03; jika CR-03 gagal, CR-04 ditunda.
+Prioritas	☑ Tinggi ☐ Sedang ☐ Rendah
+Keputusan CAB	☑ Diterima ☐ Ditolak ☐ Ditunda
+Catatan CAB	Digabung dalam rilis v1.3.0 bersama CR-03.
+Catatan: CR-01 dan CR-02 (laporan inventori & pengelolaan peminjam) sudah dilakukan pada v1.1.0 dan v1.2.0; CRF-nya dapat dilampirkan sebagai arsip dengan status "Diterima — Selesai".
 ## Rencana Pelepasan & Pengujian (Release v1.2.0)
 
 Tahapan pelepasan aplikasi mencakup:
